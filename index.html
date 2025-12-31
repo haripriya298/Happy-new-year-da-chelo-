@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year Thango 💖</title>
+
+<style>
+html,body{
+  margin:0;
+  padding:0;
+  height:100%;
+  overflow:hidden;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* 🔥 FIREWORK BACKGROUND */
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:0;
+}
+
+/* MAIN CONTAINER */
+.container{
+  position:relative;
+  z-index:2;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+}
+
+/* SLIDES */
+.slide{
+  display:none;
+  text-align:center;
+  max-width:90%;
+  background:rgba(0,0,0,0.55);
+  padding:25px;
+  border-radius:20px;
+  box-shadow:0 0 25px hotpink;
+}
+
+.slide.active{ display:block; }
+
+h1{
+  color:#ffd6ff;
+  text-shadow:0 0 15px pink;
+}
+
+p{
+  font-size:18px;
+  line-height:1.6;
+}
+
+button{
+  margin-top:20px;
+  padding:12px 28px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  background:hotpink;
+  color:white;
+  box-shadow:0 0 15px hotpink;
+}
+
+/* 💖 HEART */
+.heart-box{ display:none; margin-top:30px; }
+
+.heart{
+  width:140px;
+  height:140px;
+  background:hotpink;
+  position:relative;
+  transform:rotate(-45deg);
+  margin:auto;
+  animation:glow 1.5s infinite alternate;
+}
+.heart:before,.heart:after{
+  content:"";
+  width:140px;
+  height:140px;
+  background:hotpink;
+  border-radius:50%;
+  position:absolute;
+}
+.heart:before{ top:-70px; left:0; }
+.heart:after{ left:70px; top:0; }
+
+.heart-text{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) rotate(45deg);
+  font-weight:bold;
+}
+
+@keyframes glow{
+  from{ box-shadow:0 0 20px hotpink; }
+  to{ box-shadow:0 0 50px hotpink; }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+
+<div class="container">
+
+<!-- SLIDE 1 -->
+<div class="slide active">
+<h1>Happy New Year da Thango 🎆</h1>
+<p>
+Happy new year da thango🫂🤗😚💋...<br><br>
+This yr will bring u all the gud things✨🤞 n nt just this yr I'll always be there fr u 🫂🩵...<br><br>
+This New Year, I'm sending u nt just wishes, but my whole heart💓💖💞...<br>
+all is well ❤️‍🩹 luv u 😘 n miss u🥺🥺🫂🫂<br><br>
+If u're smiling rn just knw tht someone far away is loving u deeply and missing u so much....🫂🫂😘😚💋🥺<br><br>
+You're always mine🩵✨🫶
+</p>
+<button onclick="nextSlide()">Next 💫</button>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide">
+<h1>Click Now 💖</h1>
+<button onclick="showHeart()">Click Now</button>
+
+<div class="heart-box" id="heartBox">
+  <div class="heart">
+    <div class="heart-text">Hari<br>❤️<br>Priya</div>
+  </div>
+</div>
+
+<button onclick="nextSlide()">Next 💞</button>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide">
+<h1>No matter how far you are,</h1>
+<h2>You are always in my <span id="blank">_____</span></h2>
+
+<button onclick="fillHeart()">Click Now 💗</button>
+</div>
+
+</div>
+
+<!-- 🎇 FIREWORK SCRIPT -->
+<script>
+const c=document.getElementById("bg"),x=c.getContext("2d");
+function r(){c.width=innerWidth;c.height=innerHeight}
+r();addEventListener("resize",r);
+let f=[];
+class F{
+ constructor(){
+  this.x=Math.random()*c.width;
+  this.y=Math.random()*c.height*0.6;
+  this.r=0;this.m=100+Math.random()*80;
+  this.c=`hsl(${Math.random()*360},100%,60%)`;
+ }
+ d(){
+  x.strokeStyle=this.c;
+  x.beginPath();
+  for(let i=0;i<36;i++){
+   let a=Math.PI*2/36*i;
+   x.moveTo(this.x,this.y);
+   x.lineTo(this.x+Math.cos(a)*this.r,this.y+Math.sin(a)*this.r);
+  }
+  x.stroke();
+ }
+ u(){this.r+=4;this.d()}
+}
+function a(){
+ x.fillStyle="rgba(0,0,0,.25)";
+ x.fillRect(0,0,c.width,c.height);
+ if(Math.random()<.03)f.push(new F());
+ f.forEach((b,i)=>{b.u();if(b.r>b.m)f.splice(i,1)});
+ requestAnimationFrame(a);
+}
+a();
+
+/* SLIDES */
+let s=0;
+const slides=document.querySelectorAll(".slide");
+function nextSlide(){
+ slides[s].classList.remove("active");
+ s=(s+1)%slides.length;
+ slides[s].classList.add("active");
+}
+
+/* HEART ACTIONS */
+function showHeart(){
+ document.getElementById("heartBox").style.display="block";
+}
+function fillHeart(){
+ document.getElementById("blank").innerText="HEART 💖";
+}
+</script>
+
+</body>
+</html>
